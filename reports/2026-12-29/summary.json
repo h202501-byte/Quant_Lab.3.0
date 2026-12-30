@@ -1,0 +1,33 @@
+{
+  "roster_date": "Dec 29, 2026",
+  "first": "2021-12-30",
+  "last": "2026-12-29",
+  "tickers": 101,
+  "sessions": 1254,
+  "source_differences": 7,
+  "full_history": 90,
+  "source_rows": 119471,
+  "pre_listing": 592,
+  "duplicates": 0,
+  "invalid": 0,
+  "rows": 118879,
+  "gaps": 0,
+  "dividends": 1110,
+  "splits": 32,
+  "missing_observations": {
+    "date": 0,
+    "dgs2": 10,
+    "dgs2_prior": 0,
+    "dgs2_prior_date": 0,
+    "dgs10": 10,
+    "dgs10_prior": 0,
+    "dgs10_prior_date": 0,
+    "ndx": 0,
+    "sp500": 0,
+    "vix": 0,
+    "dxy": 0,
+    "ndx_source": 0,
+    "sp500_source": 0,
+    "vix_source": 0
+  }
+}

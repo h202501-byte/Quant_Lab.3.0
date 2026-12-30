@@ -1,0 +1,13 @@
+# Data snapshots, credentials and generated outputs
+data/
+*.sqlite*
+*.db
+*.joblib
+.env*
+*.key
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
