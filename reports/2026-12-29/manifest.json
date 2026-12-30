@@ -1,0 +1,54 @@
+{
+  "source_rows": 118879,
+  "sessions": 1254,
+  "warmup_rows": 2020,
+  "boundary_rows": 193,
+  "labeled_rows": 116565,
+  "source_tickers": 101,
+  "features": [
+    "return_1d",
+    "return_5d",
+    "return_20d",
+    "volatility_20d",
+    "volume_ratio",
+    "ma20_ratio",
+    "nasdaq_return",
+    "sp500_return",
+    "vix",
+    "treasury_10y",
+    "treasury_2y",
+    "dollar_index"
+  ],
+  "target": "target_return_1d",
+  "scaled": false,
+  "tables": {
+    "train": {
+      "rows": 67639,
+      "tickers": 96,
+      "start": "2022-01-28",
+      "end": "2024-12-24",
+      "last_target": "2024-12-26"
+    },
+    "validation": {
+      "rows": 24199,
+      "tickers": 97,
+      "start": "2024-12-27",
+      "end": "2025-12-26",
+      "last_target": "2025-12-29"
+    },
+    "test": {
+      "rows": 24727,
+      "tickers": 101,
+      "start": "2025-12-30",
+      "end": "2026-12-28",
+      "last_target": "2026-12-29"
+    },
+    "latest": {
+      "rows": 101,
+      "tickers": 101,
+      "start": "2026-12-29",
+      "end": "2026-12-29",
+      "last_target": null
+    }
+  }
+}
