@@ -1,0 +1,38 @@
+{
+  "target": "target_return_1d",
+  "model": "StandardScaler + Ridge",
+  "alpha": 100.0,
+  "selection": "Minimum validation RMSE",
+  "train_mean": 0.0008803303427760747,
+  "versions": {
+    "python": "3.12.14",
+    "sklearn": "1.8.0",
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "model_sha256": "44e174c4ac6b66b8ecc58870cd794cbb999c5bcfb67f4e9dbeaeb14abfa6e8d3",
+  "sets": {
+    "train": {
+      "rows": 67639,
+      "tickers": 96,
+      "start": "2022-01-28",
+      "last_target": "2024-12-26",
+      "sha256": "85e544c177e723af5562ec0a895ec706789cb49b877462e6b9812bcba4623457"
+    },
+    "validation": {
+      "rows": 24199,
+      "tickers": 97,
+      "start": "2024-12-27",
+      "last_target": "2025-12-29",
+      "sha256": "a8287b26a838b6762341a592258ead61d60c6b492a6ca3d8bdd5dea71b1b69ed"
+    },
+    "test": {
+      "rows": 24727,
+      "tickers": 101,
+      "start": "2025-12-30",
+      "last_target": "2026-12-29",
+      "sha256": "185142bb20b64894809d3180543b11dfab8f107ad224dcad91ddbcf0905db910"
+    }
+  }
+}

@@ -1,6 +1,33 @@
 # Quant_Lab.3.0
 
-나스닥100 구성 종목의 최근 5년 일봉과 시장·금리 지표를 수집하고 정제해 SQLite에 저장한다. 학습용 입력 변수와 정답을 만들고 시계열 순서로 분리한다. 모델 학습은 포함하지 않는다.
+나스닥100 구성 종목의 최근 5년 일봉과 시장·금리 지표를 수집하고 정제해 SQLite에 저장한다. 학습용 입력 변수와 정답을 만들고 시계열 순서로 분리한다. 12개 변수를 표준화한 뒤 종목 전체에 공통으로 적용하는 Ridge 모델 하나를 학습한다.
+
+## Ridge v0.1.0 평가
+
+**테스트에서 종가 유지 기준보다 오차가 컸다.** 검증 구간에서 10개 후보의 RMSE를 비교해 α=100을 골랐다. 학습용 67,639행으로만 표준화 기준과 회귀계수를 추정했다. 검증·테스트를 합쳐 재학습하지 않았다.
+
+| 테스트 24,727건 | MAE (%p) | RMSE (%p) | R² | 방향 일치율 |
+|---|---:|---:|---:|---:|
+| Ridge | 2.2554 | 3.5637 | −0.00157 | 50.76% |
+| 종가 유지 | 2.2409 | 3.5625 | −0.00093 | — |
+| 학습 구간 평균 수익률 | 2.2412 | 3.5609 | −0.00003 | 50.73% |
+
+방향 일치율은 실제 보합인 41건을 제외했다. 검증에서 선택한 α를 고정한 뒤 학습 기간 내부에서 4회 확장 창 검증을 수행했다. 이 중 1회만 종가 유지 기준보다 RMSE가 작았다. 현재 모델이 일관되게 오차를 줄인다는 근거는 부족하다.
+
+[평가 보고서 HTML](reports/v0.1.0/evaluation_report.html) · [성능 지표](reports/v0.1.0/metrics.json) · [모델 계수와 표준화 기준](reports/v0.1.0/parameters.json) · [검증 결과](reports/v0.1.0/validation_grid.json) · [시기별 평가](reports/v0.1.0/walk_forward.json)
+
+### 재실행
+
+아래 데이터 준비 절차를 마친 뒤 프로젝트 루트에서 실행한다. Python 3.12 환경과 requirements.txt를 사용한다.
+
+```bash
+python -m unittest
+python verify_ready.py data/clean/quant.sqlite data/ready
+python train.py data/ready artifacts/v0.1.0
+python report.py artifacts/v0.1.0
+```
+
+모델은 `artifacts/v0.1.0/model.joblib`에 저장한다. StandardScaler와 Ridge를 포함하므로 입력을 미리 표준화하지 않는다. Joblib 파일은 신뢰할 수 있는 경로에서 생성한 것만 불러온다. GitHub에는 숫자와 열 이름으로 구성한 parameters.json을 공개한다. 파일의 features 순서대로 (입력 − mean) / scale을 계산한 후 coef와 내적하고 intercept를 더하면 소수 단위 수익률이 된다. 원본과 개별 예측 기록은 로컬에만 보관한다.
 
 ## 학습용 데이터
 

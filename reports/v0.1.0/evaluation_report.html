@@ -1,0 +1,31 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant Lab · 다음 거래일 수익률 검증</title>
+<style>
+body{margin:auto;padding:5vw;max-width:870px;font:16px/1.65 system-ui,sans-serif;color:#142d40;background:#f8fafb;font-variant-numeric:tabular-nums;word-break:keep-all}
+header{border-top:5px solid #08786d;padding-top:16px;font-size:13px;font-weight:700;letter-spacing:2px;color:#08786d}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.35} h2{margin-top:38px;font-size:21px}
+p{color:#42576b} section{background:white;border:1px solid #d8e2e8;border-radius:12px;padding:18px;overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid #d8e2e8}
+td:first-child,th:first-child{text-align:left}tr:nth-child(2){background:#eaf5f3}
+.row{display:grid;grid-template-columns:70px 1fr 74px;align-items:center;font-size:13px;line-height:2}
+.track{position:relative;height:100%;background:linear-gradient(to right,transparent 49.9%,#9aafbd 49.9% 50.1%,transparent 50.1%)}
+i{position:absolute;top:25%;height:50%;border-radius:2px} strong{text-align:right}
+small{color:#52687a} @media print{body{padding:0;font-size:12px}h2{margin-top:14px}.row{line-height:1.5}section{break-inside:avoid}}
+</style>
+<header>QUANT LAB 3.0 / RIDGE · 0.1.0</header>
+<h1>다음 거래일 수익률 예측 결과</h1>
+<p>테스트 구간에서 모델의 평균 절대 오차는 종가 유지 기준보다 0.0145%p 컸다. 실제 수익률이 0이 아닌 24,686건의 방향 일치율은 50.76%였다. 항상 상승으로 분류한 경우는 50.73%였다.</p>
+<h2>테스트 구간 비교</h2>
+<p>2025-12-30 입력부터 2026-12-29 정답까지 · 101개 티커 · 24,727건</p>
+<section><table><tr><th>예측 방식</th><th>MAE (%p)</th><th>RMSE (%p)</th><th>R²</th><th>방향 일치율</th></tr><tr><td>Ridge</td><td>2.2554</td><td>3.5637</td><td>-0.00157</td><td>50.76%</td></tr><tr><td>종가 유지</td><td>2.2409</td><td>3.5625</td><td>-0.00093</td><td>—</td></tr><tr><td>학습 구간 평균 수익률</td><td>2.2412</td><td>3.5609</td><td>-0.00003</td><td>50.73%</td></tr></table></section>
+<p>MAE는 평균 절대 오차이고 RMSE는 큰 오차에 더 민감하다. 두 값 모두 작을수록 좋다. 음의 R²는 해당 구간의 실제 평균을 일괄 적용했을 때보다 제곱 오차가 컸다는 뜻이다.</p>
+<h2>월별 평균 절대 오차 차이 (%p)</h2>
+<p>모델 오차에서 종가 유지 기준의 오차를 뺐다. 왼쪽은 모델의 오차가 작은 달, 오른쪽은 큰 달이다.</p>
+<section><div class="row"><span>2025-12</span><div class="track"><i style="left:50%;width:49.0%;background:#b64726"></i></div><strong style="color:#b64726">+0.0862</strong></div><div class="row"><span>2026-01</span><div class="track"><i style="left:46.47815836288131%;width:3.5218416371186936%;background:#08786d"></i></div><strong style="color:#08786d">-0.0062</strong></div><div class="row"><span>2026-02</span><div class="track"><i style="left:43.33006892057519%;width:6.669931079424814%;background:#08786d"></i></div><strong style="color:#08786d">-0.0117</strong></div><div class="row"><span>2026-03</span><div class="track"><i style="left:50%;width:26.84532083644609%;background:#b64726"></i></div><strong style="color:#b64726">+0.0472</strong></div><div class="row"><span>2026-04</span><div class="track"><i style="left:32.20114181537425%;width:17.79885818462575%;background:#08786d"></i></div><strong style="color:#08786d">-0.0313</strong></div><div class="row"><span>2026-05</span><div class="track"><i style="left:50%;width:2.080216068591734%;background:#b64726"></i></div><strong style="color:#b64726">+0.0037</strong></div><div class="row"><span>2026-06</span><div class="track"><i style="left:50%;width:4.926663727560922%;background:#b64726"></i></div><strong style="color:#b64726">+0.0087</strong></div><div class="row"><span>2026-07</span><div class="track"><i style="left:50%;width:11.526411587131715%;background:#b64726"></i></div><strong style="color:#b64726">+0.0203</strong></div><div class="row"><span>2026-08</span><div class="track"><i style="left:50%;width:5.336798674055613%;background:#b64726"></i></div><strong style="color:#b64726">+0.0094</strong></div><div class="row"><span>2026-09</span><div class="track"><i style="left:50%;width:30.11328355935334%;background:#b64726"></i></div><strong style="color:#b64726">+0.0530</strong></div><div class="row"><span>2026-10</span><div class="track"><i style="left:50%;width:9.608858100668382%;background:#b64726"></i></div><strong style="color:#b64726">+0.0169</strong></div><div class="row"><span>2026-11</span><div class="track"><i style="left:50%;width:20.445621038142438%;background:#b64726"></i></div><strong style="color:#b64726">+0.0360</strong></div><div class="row"><span>2026-12</span><div class="track"><i style="left:50%;width:10.233880118747406%;background:#b64726"></i></div><strong style="color:#b64726">+0.0180</strong></div></section>
+<small>정답 날짜 기준. 첫 달과 마지막 달은 테스트에 포함된 거래일만 집계했다.</small>
+<h2>학습과 검증 방법</h2>
+<p>학습 67,639행으로 12개 변수의 평균과 표준편차를 구하고 공통 회귀 모델을 학습했다. 검증 24,199행에서 후보 10개 중 RMSE가 가장 낮은 α=100을 선택했다. 테스트 결과로 설정을 다시 조정하지 않았다.</p>
+<p>선택한 α로 학습 기간을 늘려 가며 과거 성능을 점검했을 때 4개 구간 중 1개에서 종가 유지 기준보다 RMSE가 작았다. 이 점검은 별도 테스트에 앞선 보조 분석이다.</p>
+<p>자료 수집 당시 나스닥100 구성 종목을 과거에 적용해 생존자 편향이 있다. 경제 지표의 과거 공표 버전과 시각까지 복원하지 않았다. 종목들이 같은 거래일의 시장 상황을 공유하므로 각 행을 독립적인 실험으로 해석하기 어렵다.</p></html>
