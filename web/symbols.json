@@ -1,0 +1,406 @@
+{
+  "AAPL": [
+    "Apple",
+    "애플"
+  ],
+  "ABNB": [
+    "Airbnb",
+    "에어비앤비"
+  ],
+  "ADBE": [
+    "Adobe",
+    "어도비"
+  ],
+  "ADI": [
+    "Analog Devices",
+    "아날로그디바이시스"
+  ],
+  "ADP": [
+    "Automatic Data Processing",
+    "ADP"
+  ],
+  "ADSK": [
+    "Autodesk",
+    "오토데스크"
+  ],
+  "AEP": [
+    "American Electric Power Company",
+    "아메리칸일렉트릭파워"
+  ],
+  "ALAB": [
+    "Astera Labs",
+    "아스테라랩스"
+  ],
+  "AMAT": [
+    "Applied Materials",
+    "어플라이드머티어리얼즈"
+  ],
+  "AMD": [
+    "Advanced Micro Devices",
+    "AMD"
+  ],
+  "AMGN": [
+    "Amgen",
+    "암젠"
+  ],
+  "AMZN": [
+    "Amazon.com",
+    "아마존"
+  ],
+  "ANT": [
+    "Anthropic, PBC",
+    "앤트로픽"
+  ],
+  "APP": [
+    "Applovin",
+    "앱러빈"
+  ],
+  "ARM": [
+    "Arm Holdings",
+    "ARM"
+  ],
+  "ASML": [
+    "ASML Holding",
+    "ASML"
+  ],
+  "AVGO": [
+    "Broadcom",
+    "브로드컴"
+  ],
+  "AXON": [
+    "Axon Enterprise",
+    "액손"
+  ],
+  "BKNG": [
+    "Booking Holdings",
+    "부킹홀딩스"
+  ],
+  "BKR": [
+    "Baker Hughes Company",
+    "베이커휴즈"
+  ],
+  "CCEP": [
+    "Coca-Cola Europacific Partners",
+    "코카콜라유로퍼시픽"
+  ],
+  "CDNS": [
+    "Cadence Design Systems",
+    "케이던스"
+  ],
+  "CEG": [
+    "Constellation Energy",
+    "콘스텔레이션에너지"
+  ],
+  "CMCSA": [
+    "Comcast",
+    "컴캐스트"
+  ],
+  "COST": [
+    "Costco Wholesale",
+    "코스트코"
+  ],
+  "CPRT": [
+    "Copart",
+    "코파트"
+  ],
+  "CRWD": [
+    "CrowdStrike Holdings",
+    "크라우드스트라이크"
+  ],
+  "CSCO": [
+    "Cisco Systems",
+    "시스코"
+  ],
+  "CSX": [
+    "CSX",
+    "CSX"
+  ],
+  "CTAS": [
+    "Cintas",
+    "신타스"
+  ],
+  "DASH": [
+    "DoorDash",
+    "도어대시"
+  ],
+  "DDOG": [
+    "Datadog",
+    "데이터독"
+  ],
+  "EXC": [
+    "Exelon",
+    "엑셀론"
+  ],
+  "FANG": [
+    "Diamondback Energy",
+    "다이아몬드백"
+  ],
+  "FAST": [
+    "Fastenal Company",
+    "패스널"
+  ],
+  "FER": [
+    "Ferrovial",
+    "페로비알"
+  ],
+  "FTNT": [
+    "Fortinet",
+    "포티넷"
+  ],
+  "GEHC": [
+    "GE HealthCare Technologies",
+    "GE헬스케어"
+  ],
+  "GILD": [
+    "Gilead Sciences",
+    "길리어드"
+  ],
+  "GM": [
+    "General Motors Company",
+    "제너럴모터스"
+  ],
+  "GOOG": [
+    "Alphabet",
+    "알파벳C"
+  ],
+  "GOOGL": [
+    "Alphabet",
+    "알파벳A"
+  ],
+  "HLT": [
+    "Hilton Worldwide Holdings",
+    "힐튼"
+  ],
+  "HON": [
+    "Honeywell International",
+    "허니웰"
+  ],
+  "HONA": [
+    "Honeywell Aerospace",
+    "허니웰에어로스페이스"
+  ],
+  "IDXX": [
+    "IDEXX Laboratories",
+    "아이덱스"
+  ],
+  "INTC": [
+    "Intel",
+    "인텔"
+  ],
+  "INTU": [
+    "Intuit",
+    "인튜이트"
+  ],
+  "ISRG": [
+    "Intuitive Surgical",
+    "인튜이티브서지컬"
+  ],
+  "KDP": [
+    "Keurig Dr Pepper",
+    "큐리그닥터페퍼"
+  ],
+  "KLAC": [
+    "KLA",
+    "KLA"
+  ],
+  "KMB": [
+    "Kimberly-Clark",
+    "킴벌리클라크"
+  ],
+  "LIN": [
+    "Linde",
+    "린데"
+  ],
+  "LITE": [
+    "Lumentum Holdings",
+    "루멘텀"
+  ],
+  "LRCX": [
+    "Lam Research",
+    "램리서치"
+  ],
+  "MAR": [
+    "Marriott International",
+    "메리어트"
+  ],
+  "MDLN": [
+    "Medline",
+    "메드라인"
+  ],
+  "MDLZ": [
+    "Mondelez International",
+    "몬델리즈"
+  ],
+  "MELI": [
+    "MercadoLibre",
+    "메르카도리브레"
+  ],
+  "META": [
+    "Meta Platforms",
+    "메타"
+  ],
+  "MNST": [
+    "Monster Beverage",
+    "몬스터베버리지"
+  ],
+  "MPWR": [
+    "Monolithic Power Systems",
+    "모놀리식파워"
+  ],
+  "MRNA": [
+    "Moderna",
+    "모더나"
+  ],
+  "MRVL": [
+    "Marvell Technology",
+    "마벨"
+  ],
+  "MSFT": [
+    "Microsoft",
+    "마이크로소프트"
+  ],
+  "MSTR": [
+    "Strategy Inc",
+    "스트래티지"
+  ],
+  "MU": [
+    "Micron Technology",
+    "마이크론"
+  ],
+  "NBIS": [
+    "Nebius Group",
+    "네비우스"
+  ],
+  "NFLX": [
+    "Netflix",
+    "넷플릭스"
+  ],
+  "NVDA": [
+    "NVIDIA",
+    "엔비디아"
+  ],
+  "NXPI": [
+    "NXP Semiconductors",
+    "NXP"
+  ],
+  "ORLY": [
+    "O'Reilly Automotive",
+    "오라일리"
+  ],
+  "PANW": [
+    "Palo Alto Networks",
+    "팔로알토"
+  ],
+  "PAYX": [
+    "Paychex",
+    "페이첵스"
+  ],
+  "PCAR": [
+    "PACCAR",
+    "파카"
+  ],
+  "PDD": [
+    "PDD Holdings",
+    "핀둬둬"
+  ],
+  "PEP": [
+    "PepsiCo",
+    "펩시코"
+  ],
+  "PLTR": [
+    "Palantir Technologies",
+    "팔란티어"
+  ],
+  "PYPL": [
+    "PayPal Holdings",
+    "페이팔"
+  ],
+  "QCOM": [
+    "QUALCOMM Incorporated",
+    "퀄컴"
+  ],
+  "REGN": [
+    "Regeneron Pharmaceuticals",
+    "리제네론"
+  ],
+  "RKLB": [
+    "Rocket Lab",
+    "로켓랩"
+  ],
+  "ROP": [
+    "Roper Technologies",
+    "로퍼"
+  ],
+  "ROST": [
+    "Ross Stores",
+    "로스스토어스"
+  ],
+  "SBUX": [
+    "Starbucks",
+    "스타벅스"
+  ],
+  "SHOP": [
+    "Shopify",
+    "쇼피파이"
+  ],
+  "SNDK": [
+    "Sandisk",
+    "샌디스크"
+  ],
+  "SNPS": [
+    "Synopsys",
+    "시놉시스"
+  ],
+  "SPCX": [
+    "Space Exploration Technologies Corp.",
+    "스페이스X"
+  ],
+  "STX": [
+    "Seagate Technology Holdings PLC",
+    "시게이트"
+  ],
+  "TER": [
+    "Teradyne",
+    "테라다인"
+  ],
+  "TMUS": [
+    "T-Mobile US",
+    "T모바일"
+  ],
+  "TRI": [
+    "Thomson Reuters",
+    "톰슨로이터"
+  ],
+  "TSLA": [
+    "Tesla",
+    "테슬라"
+  ],
+  "TTWO": [
+    "Take-Two Interactive Software",
+    "테이크투"
+  ],
+  "TXN": [
+    "Texas Instruments Incorporated",
+    "텍사스인스트루먼트"
+  ],
+  "VRTX": [
+    "Vertex Pharmaceuticals Incorporated",
+    "버텍스"
+  ],
+  "WDAY": [
+    "Workday",
+    "워크데이"
+  ],
+  "WDC": [
+    "Western Digital",
+    "웨스턴디지털"
+  ],
+  "WMT": [
+    "Walmart",
+    "월마트"
+  ],
+  "XEL": [
+    "Xcel Energy",
+    "엑셀에너지"
+  ]
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quant Lab · 종목 차트</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="vendor/charts.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><img alt="" src="mark.svg" />Quant Lab</a>
+        <div class="search">
+          <span data-icon="search"></span
+          ><input
+            id="search"
+            placeholder="종목명 또는 티커 검색"
+            aria-label="종목명 또는 티커 검색"
+            role="combobox"
+            autocomplete="off"
+            aria-controls="results"
+            aria-expanded="false"
+            aria-autocomplete="list"
+          /><kbd>/</kbd>
+          <div id="results" role="listbox" hidden></div>
+        </div>
+        <div class="spacer"></div>
+        <div id="clock"></div>
+        <button
+          id="theme"
+          title="화면 테마 전환"
+          aria-label="화면 테마 전환"
+        ></button>
+      </nav>
+    </header>
+    <main>
+      <div class="layout">
+        <div class="primary">
+          <section id="headline">
+            <div class="symbol">
+              <div id="logo"></div>
+              <div>
+                <h1><span id="company"></span> <small id="ticker"></small></h1>
+                <div id="english"></div>
+              </div>
+              <button
+                id="star"
+                aria-label="관심 종목 전환"
+                data-icon="star"
+              ></button>
+            </div>
+            <div class="priceLine">
+              <b id="price">—</b><span class="unit">USD</span
+              ><span id="move"></span>
+            </div>
+            <div class="status">
+              <span id="status" role="status">시세 확인 중</span
+              ><button
+                id="refresh"
+                data-icon="refresh"
+                aria-label="시세 새로고침"
+                title="시세 새로고침"
+              ></button>
+            </div>
+            <div id="regular"></div>
+          </section>
+          <section id="plot" class="box">
+            <div class="toolbar">
+              <div class="group" id="ranges">
+                <button data-n="1">1개월</button
+                ><button data-n="3">3개월</button
+                ><button data-n="6">6개월</button
+                ><button data-n="12">1년</button><button data-n="36">3년</button
+                ><button data-n="60">5년</button>
+              </div>
+              <div class="spacer"></div>
+              <div class="group toggle" id="frames">
+                <button data-n="1">일</button><button data-n="7">주</button
+                ><button data-n="30">월</button>
+              </div>
+              <button
+                id="reset"
+                data-icon="fit"
+                title="차트 범위 복원"
+                aria-label="차트 범위 복원"
+              ></button>
+              <button
+                id="expand"
+                data-icon="expand"
+                title="차트 확대"
+                aria-label="차트 확대"
+              ></button>
+            </div>
+            <div id="legend"></div>
+            <div class="overlay">
+              <button data-n="20"><i></i>MA 20 <span></span></button
+              ><button data-n="60"><i></i>MA 60 <span></span></button>
+            </div>
+            <div id="canvas"></div>
+            <div id="empty" role="status">가격 이력을 불러오는 중…</div>
+            <div class="source">
+              <span id="history"></span
+              ><a
+                href="https://www.tradingview.com/"
+                target="_blank"
+                rel="noopener"
+                >TradingView Lightweight Charts™</a
+              >
+            </div>
+          </section>
+        </div>
+        <aside>
+          <section class="box watch">
+            <div class="panelTop">
+              <h2>관심 종목 <span id="count"></span></h2>
+              <button
+                id="add"
+                title="종목 검색"
+                aria-label="종목 검색"
+                data-icon="plus"
+              ></button>
+            </div>
+            <div id="list"></div>
+            <div id="watchNote">정규장 일봉 기준 · USD</div>
+          </section>
+          <section class="box summary">
+            <h2>정규장 정보 <small id="asof"></small></h2>
+            <div id="stats"></div>
+          </section>
+        </aside>
+      </div>
+      <footer>
+        NASDAQ-100 · 시세는 제공처에 따라 지연될 수 있어요. 모든 거래 시각은
+        뉴욕 시간(ET) 기준입니다.
+      </footer>
+    </main>
+  </body>
+</html>
