@@ -49,9 +49,10 @@ def read_snapshot(path):
     return prices, market
 
 
-def make_tables(prices, market):
+def feature_panel(prices, market):
+    market = market.rename_axis("date")
     days = market.index
-    if len(days) < 40 or not days.is_monotonic_increasing or not days.is_unique:
+    if len(days) < 21 or not days.is_monotonic_increasing or not days.is_unique:
         raise ValueError("Invalid session index")
     if not prices.date.isin(days).all() or prices.ticker.isna().any():
         raise ValueError("Unknown date or missing ticker")
@@ -99,6 +100,12 @@ def make_tables(prices, market):
     panel = panel.sort_values(["date", "ticker"], ignore_index=True)
     if not np.isfinite(panel[FEATURES]).all().all():
         raise ValueError("Invalid feature values")
+    return panel
+
+
+def make_tables(prices, market):
+    days = market.index
+    panel = feature_panel(prices, market)
     latest = panel.loc[panel.date == days[-1], ["date", "ticker", *FEATURES]].copy()
     labeled = panel.loc[
         panel.date < days[-1], ["date", "ticker", "target_date", *FEATURES, TARGET]
@@ -120,7 +127,7 @@ def make_tables(prices, market):
         "warmup_rows": len(prices) - len(panel),
         "boundary_rows": len(labeled) - sum(map(len, tables.values())),
         "labeled_rows": sum(map(len, tables.values())),
-        "source_tickers": len(close.columns),
+        "source_tickers": prices.ticker.nunique(),
         "features": FEATURES,
         "target": TARGET,
         "scaled": False,

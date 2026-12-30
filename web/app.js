@@ -244,12 +244,10 @@ function fit() {
     ),
   );
   const start = series.findIndex((x) => new Date(x.time) >= last);
-  chart
-    .timeScale()
-    .setVisibleLogicalRange({
-      from: Math.max(0, start) - 0.7,
-      to: series.length + 1.5,
-    });
+  chart.timeScale().setVisibleLogicalRange({
+    from: Math.max(0, start) - 0.7,
+    to: series.length + 1.5,
+  });
   chart.priceScale("right").applyOptions({ autoScale: true });
 }
 function paint(reset = true) {
@@ -577,6 +575,75 @@ async function loadQuote() {
   quotes = data || (quotes ? { ...quotes, stale: true } : null);
   details();
 }
+let predictionRequest = 0;
+async function loadPrediction() {
+  const id = ++predictionRequest,
+    s = selected;
+  const messages = {
+    settling: "정규장 마감 후 뉴욕 시간 18시부터 새 예측을 계산해요.",
+    missing: "최근 정규장 일봉을 확인할 수 없어 예측을 보류했어요.",
+    incomplete: "예측에는 연속된 21거래일의 일봉이 필요해요.",
+  };
+  const panel = $("forecast");
+  const details = $("modelDetails");
+  let data;
+  try {
+    const response = await fetch("/api/forecast/" + s, {
+      signal: AbortSignal.timeout(22000),
+    });
+    data = await response.json();
+  } catch {
+    data = null;
+  }
+  if (id !== predictionRequest || s !== selected) return;
+  if (!data || data.error || data.symbol !== s) {
+    details.hidden = true;
+    panel.textContent =
+      messages[data?.error] ||
+      "모델 또는 시장 지표를 확인할 수 없어요. 잠시 후 새로고침해 주세요.";
+    return;
+  }
+  const percent = data.predicted_return * 100;
+  panel.innerHTML =
+    '<div class="title"><b>다음 거래일 예측</b><span>Ridge ' +
+    data.model +
+    "</span></div>" +
+    '<div class="estimate"><small>' +
+    data.target +
+    " 예상 종가</small><div><strong>$" +
+    cash(data.predicted_close) +
+    '</strong> <b class="' +
+    tone(percent) +
+    '">' +
+    pct(percent) +
+    "</b></div></div>" +
+    '<div class="reference"><small>' +
+    data.as_of +
+    " 정규장 종가</small><b>$" +
+    cash(data.close) +
+    "</b></div>";
+  details.hidden = false;
+  const testError = (data.mae * 100).toFixed(3),
+    reference = (data.baseline_mae * 100).toFixed(3);
+  $("caution").textContent =
+    "테스트 평균 절대 오차 " +
+    testError +
+    "%p · 종가 유지 기준 " +
+    reference +
+    "%p";
+  $("method").textContent =
+    "테스트에서 종가 유지 기준보다 오차가 컸어요. 보합을 제외한 방향 일치율은 " +
+    (data.direction * 100).toFixed(2) +
+    "%예요. 예상 종가는 기준일 종가에 예측 변동률을 적용한 값이며 장중·시간외 시세는 사용하지 않아요. 뉴욕 시간 18시 이후 데이터를 확인해 갱신해요. 주가 출처는 " +
+    data.price_source +
+    (data.cached ? " 저장본" : "") +
+    ", 시장 지표는 " +
+    (data.market_source === "SQLite"
+      ? "저장된 일별 자료"
+      : "온라인 일별 자료") +
+    "예요.";
+}
+
 async function loadBars() {
   const v = version,
     s = selected;
@@ -605,6 +672,7 @@ async function loadBars() {
 async function refresh() {
   const v = version;
   $("refresh").disabled = true;
+  loadPrediction();
   await Promise.all([loadQuote(), loadBars()]);
   if (v === version) $("refresh").disabled = false;
 }
@@ -626,6 +694,9 @@ function choose(s) {
   search.blur();
   hideSearch();
   version++;
+  $("forecast").textContent = "예측에 필요한 데이터를 확인하고 있어요.";
+  $("modelDetails").hidden = true;
+  $("modelDetails").open = false;
   selected = s;
   store("symbol", s);
   document.title = s + " · Quant Lab";
@@ -684,6 +755,7 @@ async function start() {
   setInterval(() => {
     if (!document.hidden) {
       loadBars();
+      loadPrediction();
       updateList();
     }
   }, 120000);

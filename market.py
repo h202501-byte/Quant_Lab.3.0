@@ -16,6 +16,8 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from forecast import forecast
+
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 DB = ROOT / "data/clean/quant.sqlite"
@@ -156,11 +158,18 @@ class Handler(BaseHTTPRequestHandler):
         if path in ASSETS:
             f = ASSETS[path]
             return self.send(200, f.read_bytes(), TYPES.get(f.suffix, "text/plain"))
-        route = re.fullmatch(r"/api/(bars|quote|mini)/([A-Z.-]+)", path)
+        route = re.fullmatch(r"/api/(bars|quote|mini|forecast)/([A-Z.-]+)", path)
         if not route or route[2] not in SYMBOLS:
             return self.send(404, b"Not found", "text/plain")
         kind, s = route.groups()
-        result = lookup(s, "bars" if kind == "mini" else kind)
+        if kind == "forecast":
+            try:
+                result = forecast(s, lookup(s, "bars"), DB)
+            except Exception:
+                logging.getLogger(__name__).exception("Forecast unavailable for %s", s)
+                result = {"error": "unavailable"}
+        else:
+            result = lookup(s, "bars" if kind == "mini" else kind)
         if kind == "mini" and "rows" in result:
             result = {**result, "rows": result["rows"][-22:]}
         self.send(
